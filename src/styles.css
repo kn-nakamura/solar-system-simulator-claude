@@ -1,0 +1,219 @@
+/**
+ * グローバルスタイル
+ * - 宇宙空間のダークテーマ
+ * - コントロールパネルUI
+ * - レスポンシブ対応
+ */
+
+/* リセットとベース */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000005;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #e0e0e0;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+canvas {
+  display: block;
+}
+
+/* コントロールパネル */
+.control-panel {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 260px;
+  background: rgba(10, 10, 30, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(100, 100, 180, 0.3);
+  border-radius: 12px;
+  padding: 16px;
+  z-index: 10;
+  user-select: none;
+}
+
+.panel-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #b0c4ff;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+/* ボタン行 */
+.control-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  flex: 1;
+  padding: 8px 12px;
+  background: rgba(60, 60, 120, 0.5);
+  border: 1px solid rgba(100, 100, 200, 0.4);
+  border-radius: 6px;
+  color: #d0d8ff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: rgba(80, 80, 160, 0.6);
+  border-color: rgba(140, 140, 255, 0.6);
+}
+
+.btn:active {
+  background: rgba(100, 100, 200, 0.7);
+}
+
+/* スライダー */
+.control-group {
+  margin-bottom: 12px;
+}
+
+.control-label {
+  display: block;
+  font-size: 12px;
+  color: #8899cc;
+  margin-bottom: 4px;
+}
+
+.slider {
+  width: 100%;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(100, 100, 180, 0.3);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #6677cc;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  background: #8899ee;
+}
+
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: #6677cc;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* チェックボックストグル */
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #aabbdd;
+  cursor: pointer;
+}
+
+.toggle-label input[type="checkbox"] {
+  accent-color: #6677cc;
+  cursor: pointer;
+}
+
+/* 惑星情報 */
+.planet-info {
+  margin-top: 12px;
+  padding: 10px;
+  background: rgba(30, 30, 70, 0.5);
+  border: 1px solid rgba(100, 100, 180, 0.3);
+  border-radius: 8px;
+}
+
+.planet-info-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.planet-color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.planet-jp-name {
+  font-size: 12px;
+  color: #8899bb;
+}
+
+.planet-description {
+  font-size: 12px;
+  color: #99aacc;
+  line-height: 1.5;
+}
+
+.btn-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #8899bb;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.btn-close:hover {
+  background: rgba(100, 100, 180, 0.3);
+  color: #ffffff;
+}
+
+/* レスポンシブ */
+@media (max-width: 600px) {
+  .control-panel {
+    width: calc(100% - 32px);
+    top: 8px;
+    left: 8px;
+    padding: 12px;
+  }
+
+  .panel-title {
+    font-size: 15px;
+  }
+
+  .btn {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+}
